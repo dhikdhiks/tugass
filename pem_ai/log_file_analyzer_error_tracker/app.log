@@ -1,0 +1,7 @@
+2026-12-11 21:45:10 | INFO | SistemUtama | Aplikasi kasir dijalankan
+2026-12-11 21:45:11 | WARNING | Gudang | Stok barang menipis: 2 item tersisa
+2026-12-11 21:45:12 | ERROR | KasirHitung | ZeroDivisionError: division by zero
+2026-12-11 21:45:13 | ERROR | InputHarga | ValueError: invalid literal for int() with base 10: 'lima_puluh_ribu'
+2026-12-11 21:45:14 | ERROR | DatabaseFile | FileNotFoundError: [Errno 2] No such file or directory: 'data_pelanggan.txt'
+2026-12-11 21:45:15 | ERROR | KasirHitung | ZeroDivisionError: division by zero
+2026-12-11 21:45:16 | INFO | SistemUtama | Aplikasi kasir selesai dijalankan

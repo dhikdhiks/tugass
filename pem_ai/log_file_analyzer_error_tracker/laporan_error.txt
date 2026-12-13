@@ -1,0 +1,28 @@
+LAPORAN ANALISIS LOG & ERROR TRACKER
+==================================================
+Total Log Valid : 7
+Total INFO : 2
+Total WARNING : 1(14.29%)
+Total ERROR : 1(['persen_error']:.2f)%)
+STATISTIK JENIS ERROR TERBANYAK:
+1. [2x] ZeroDivisionError: division by zero
+2. [1x] Aplikasi kasir dijalankan
+3. [1x] Stok barang menipis: 2 item tersisa
+4. [1x] ValueError: invalid literal for int() with base 10: 'lima_puluh_ribu'
+5. [1x] FileNotFoundError: [Errno 2] No such file or directory: 'data_pelanggan.txt'
+6. [1x] Aplikasi kasir selesai dijalankan
+
+MODUL DENGAN ERROR TERBANYAK:
+- SistemUtama: 2 error
+- KasirHitung: 2 error
+- Gudang: 1 error
+- InputHarga: 1 error
+- DatabaseFile: 1 error
+
+DETAIL LOG WARNING & ERROR
+--------------------------------------------------
+Baris 02 | 2026-12-11 21:45:11 | WARNING | Gudang -> Stok barang menipis: 2 item tersisa
+Baris 03 | 2026-12-11 21:45:12 | ERROR   | KasirHitung -> ZeroDivisionError: division by zero
+Baris 04 | 2026-12-11 21:45:13 | ERROR   | InputHarga -> ValueError: invalid literal for int() with base 10: 'lima_puluh_ribu'
+Baris 05 | 2026-12-11 21:45:14 | ERROR   | DatabaseFile -> FileNotFoundError: [Errno 2] No such file or directory: 'data_pelanggan.txt'
+Baris 06 | 2026-12-11 21:45:15 | ERROR   | KasirHitung -> ZeroDivisionError: division by zero
