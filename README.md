@@ -4,7 +4,10 @@ Repositori ini berisi kumpulan kode tugas dari berbagai mata kuliah pemrograman 
 
 ---
 
-![Deskripsi gambar](https://i.ibb.co.com/hxhtDt78/images-4.jpg)
+<p align="center">
+  <img src="https://i.ibb.co.com/hxhtDt78/images-4.jpg" alt="Tampilan aplikasi" width="500" />
+</p>
+
 
 ## Opsi 1: Download Langsung (Tanpa Install Git - Paling Mudah)
 
