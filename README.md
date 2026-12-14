@@ -4,6 +4,8 @@ Repositori ini berisi kumpulan kode tugas dari berbagai mata kuliah pemrograman 
 
 ---
 
+![Deskripsi gambar](https://i.ibb.co.com/hxhtDt78/images-4.jpg)
+
 ## Opsi 1: Download Langsung (Tanpa Install Git - Paling Mudah)
 
 Kalau kamu hanya ingin mengambil filenya tanpa ribet install Git:
