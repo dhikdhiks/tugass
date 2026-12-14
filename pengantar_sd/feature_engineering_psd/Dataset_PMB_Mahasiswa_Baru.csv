@@ -1,61 +1,61 @@
-nama_lengkap,jurusan_pilihan,asal_sekolah,kota_asal,tanggal_daftar,nilai_matematika,nilai_inggris,nilai_logika,jarak_rumah_km,status_lulus
-Budi Santoso,Sains Data,SMA Negeri,Sleman,2026-04-17,77,76,82,9.4,0
-Siti Kusuma,Informatika,SMA Swasta,Klaten,2026-04-14,69,60,68,90.7,0
-Andi Hidayat,Sistem Informasi,SMA Negeri,Semarang,2026-01-06,73,76,67,55.2,0
-Dewi Utami,Teknik Komputer,SMA Swasta,Bantul,2026-02-15,60,59,56,17.7,0
-Rizky Setiawan,Sains Data,SMA Negeri,Solo,2026-01-07,88,81,85,91,1
-Putri Santoso,Informatika,SMA Swasta,Yogyakarta,2026-04-04,89,82,83,10.2,1
-Fajar Kusuma,Sistem Informasi,SMA Negeri,Magelang,2026-02-20,70,79,74,54.8,0
-Nisa Hidayat,Teknik Komputer,SMA Swasta,Purworejo,2026-04-07,66,62,62,52.2,0
-Dimas Utami,Sains Data,SMA Negeri,Sleman,2026-03-27,99,98,99,6.8,1
-Rina Setiawan,Informatika,SMA Swasta,Klaten,2026-04-03,74,75,76,30.2,0
-Bayu Santoso,Sistem Informasi,SMA Negeri,Semarang,2026-04-17,88,85,93,31.7,1
-Ayu Kusuma,Teknik Komputer,SMA Swasta,Bantul,2026-02-10,69,72,65,4.4,0
-Ilham Hidayat,Sains Data,SMA Negeri,Solo,2026-03-23,88,79,81,27.8,1
-Tari Utami,Informatika,SMA Swasta,Yogyakarta,2026-03-22,80,78,93,13.3,1
-Hendra Setiawan,Sistem Informasi,SMA Negeri,Magelang,2026-04-15,67,69,79,30.4,0
-Maya Santoso,Teknik Komputer,SMA Swasta,Purworejo,2026-03-11,64,75,71,40.3,0
-Yoga Kusuma,Sains Data,SMA Negeri,Sleman,2026-03-29,86,76,80,6,1
-Laras Hidayat,Informatika,SMA Swasta,Klaten,2026-04-19,69,69,68,73.5,0
-Galih Utami,Sistem Informasi,SMA Negeri,Semarang,2026-04-20,84,85,75,74.2,1
-Dina Setiawan,Teknik Komputer,SMA Swasta,Bantul,2026-02-25,79,68,72,18,0
-Budi Santoso,Sains Data,SMA Negeri,Solo,2026-03-04,93,78,83,35.1,1
-Siti Kusuma,Informatika,SMA Swasta,Yogyakarta,2026-02-05,72,76,70,14.9,0
-Andi Hidayat,Sistem Informasi,SMA Negeri,Magelang,2026-03-14,99,88,95,83.5,1
-Dewi Utami,Teknik Komputer,SMA Swasta,Purworejo,2026-04-07,68,74,75,81.7,0
-Rizky Setiawan,Sains Data,SMA Negeri,Sleman,2026-01-24,72,63,78,17,0
-Putri Santoso,Informatika,SMA Swasta,Klaten,2026-04-03,68,57,63,37.2,0
-Fajar Kusuma,Sistem Informasi,SMA Negeri,Semarang,2026-04-26,99,91,94,87.8,1
-Nisa Hidayat,Teknik Komputer,SMA Swasta,Bantul,2026-01-13,89,76,85,8.8,1
-Dimas Utami,Sains Data,SMA Negeri,Solo,2026-02-06,74,74,71,25.4,0
-Rina Setiawan,Informatika,SMA Swasta,Yogyakarta,2026-02-27,65,63,58,8.2,0
-Bayu Santoso,Sistem Informasi,SMA Negeri,Magelang,2026-01-12,89,78,86,50.7,1
-Ayu Kusuma,Teknik Komputer,SMA Swasta,Purworejo,2026-02-11,68,69,68,49.5,0
-Ilham Hidayat,Sains Data,SMA Negeri,Sleman,2026-04-11,91,80,74,6.9,1
-Tari Utami,Informatika,SMA Swasta,Klaten,2026-01-21,75,75,79,77.3,1
-Hendra Setiawan,Sistem Informasi,SMA Negeri,Semarang,2026-02-10,82,75,84,52,1
-Maya Santoso,Teknik Komputer,SMA Swasta,Bantul,2026-01-22,88,84,89,4,1
-Yoga Kusuma,Sains Data,SMA Negeri,Solo,2026-02-05,75,62,64,47.6,0
-Laras Hidayat,Informatika,SMA Swasta,Yogyakarta,2026-02-15,96,96,97,14.9,1
-Galih Utami,Sistem Informasi,SMA Negeri,Magelang,2026-03-10,75,78,77,55.7,0
-Dina Setiawan,Teknik Komputer,SMA Swasta,Purworejo,2026-03-03,79,89,87,27.6,1
-Budi Santoso,Sains Data,SMA Negeri,Sleman,2026-03-15,74,88,82,6.7,1
-Siti Kusuma,Informatika,SMA Swasta,Klaten,2026-01-10,81,76,93,75.8,1
-Andi Hidayat,Sistem Informasi,SMA Negeri,Semarang,2026-01-17,76,87,78,42.6,1
-Dewi Utami,Teknik Komputer,SMA Swasta,Bantul,2026-01-05,68,66,72,13.6,0
-Rizky Setiawan,Sains Data,SMA Negeri,Solo,2026-04-18,85,94,84,55.5,1
-Putri Santoso,Informatika,SMA Swasta,Yogyakarta,2026-03-31,81,82,75,10.1,1
-Fajar Kusuma,Sistem Informasi,SMA Negeri,Magelang,2026-02-12,65,72,77,91.4,0
-Nisa Hidayat,Teknik Komputer,SMA Swasta,Purworejo,2026-01-14,82,94,84,36.4,1
-Dimas Utami,Sains Data,SMA Negeri,Sleman,2026-01-28,88,86,90,11.4,1
-Rina Setiawan,Informatika,SMA Swasta,Klaten,2026-02-16,73,76,76,30,0
-Bayu Santoso,Sistem Informasi,SMA Negeri,Semarang,2026-01-12,91,87,92,59.7,1
-Ayu Kusuma,Teknik Komputer,SMA Swasta,Bantul,2026-03-20,91,92,87,5.3,1
-Ilham Hidayat,Sains Data,SMA Negeri,Solo,2026-03-18,99,94,99,42.5,1
-Tari Utami,Informatika,SMA Swasta,Yogyakarta,2026-04-10,77,84,83,4.1,1
-Hendra Setiawan,Sistem Informasi,SMA Negeri,Magelang,2026-01-21,93,66,74,32,1
-Maya Santoso,Teknik Komputer,SMA Swasta,Purworejo,2026-02-01,95,91,78,48,1
-Yoga Kusuma,Sains Data,SMA Negeri,Sleman,2026-03-30,91,83,89,11,1
-Laras Hidayat,Informatika,SMA Swasta,Klaten,2026-04-21,79,77,76,54.8,0
-Galih Utami,Sistem Informasi,SMA Negeri,Semarang,2026-02-13,76,66,69,81.9,0
-Dina Setiawan,Teknik Komputer,SMA Swasta,Bantul,2026-02-04,78,86,86,7.6,1
+nama_lengkap,jurusan_pilihan,asal_sekolah,kota_asal,tanggal_daftar,nilai_matematika,nilai_inggris,nilai_logika,jarak_rumah_km
+Budi Santoso,Sains Data,SMA Negeri,Sleman,4/17/2026,77,76,82,9.4
+Siti Kusuma,Informatika,SMA Swasta,Klaten,4/14/2026,69,60,68,90.7
+Andi Hidayat,Sistem Informasi,SMA Negeri,Semarang,1/6/2026,73,76,67,55.2
+Dewi Utami,Teknik Komputer,SMA Swasta,Bantul,2/15/2026,60,59,56,17.7
+Rizky Setiawan,Sains Data,SMA Negeri,Solo,1/7/2026,88,81,85,91
+Putri Santoso,Informatika,SMA Swasta,Yogyakarta,4/4/2026,89,82,83,10.2
+Fajar Kusuma,Sistem Informasi,SMA Negeri,Magelang,2/20/2026,70,79,74,54.8
+Nisa Hidayat,Teknik Komputer,SMA Swasta,Purworejo,4/7/2026,66,62,62,52.2
+Dimas Utami,Sains Data,SMA Negeri,Sleman,3/27/2026,99,98,99,6.8
+Rina Setiawan,Informatika,SMA Swasta,Klaten,4/3/2026,74,75,76,30.2
+Bayu Santoso,Sistem Informasi,SMA Negeri,Semarang,4/17/2026,88,85,93,31.7
+Ayu Kusuma,Teknik Komputer,SMA Swasta,Bantul,2/10/2026,69,72,65,4.4
+Ilham Hidayat,Sains Data,SMA Negeri,Solo,3/23/2026,88,79,81,27.8
+Tari Utami,Informatika,SMA Swasta,Yogyakarta,3/22/2026,80,78,93,13.3
+Hendra Setiawan,Sistem Informasi,SMA Negeri,Magelang,4/15/2026,67,69,79,30.4
+Maya Santoso,Teknik Komputer,SMA Swasta,Purworejo,3/11/2026,64,75,71,40.3
+Yoga Kusuma,Sains Data,SMA Negeri,Sleman,3/29/2026,86,76,80,6
+Laras Hidayat,Informatika,SMA Swasta,Klaten,4/19/2026,69,69,68,73.5
+Galih Utami,Sistem Informasi,SMA Negeri,Semarang,4/20/2026,84,85,75,74.2
+Dina Setiawan,Teknik Komputer,SMA Swasta,Bantul,2/25/2026,79,68,72,18
+Budi Santoso,Sains Data,SMA Negeri,Solo,3/4/2026,93,78,83,35.1
+Siti Kusuma,Informatika,SMA Swasta,Yogyakarta,2/5/2026,72,76,70,14.9
+Andi Hidayat,Sistem Informasi,SMA Negeri,Magelang,3/14/2026,99,88,95,83.5
+Dewi Utami,Teknik Komputer,SMA Swasta,Purworejo,4/7/2026,68,74,75,81.7
+Rizky Setiawan,Sains Data,SMA Negeri,Sleman,1/24/2026,72,63,78,17
+Putri Santoso,Informatika,SMA Swasta,Klaten,4/3/2026,68,57,63,37.2
+Fajar Kusuma,Sistem Informasi,SMA Negeri,Semarang,4/26/2026,99,91,94,87.8
+Nisa Hidayat,Teknik Komputer,SMA Swasta,Bantul,1/13/2026,89,76,85,8.8
+Dimas Utami,Sains Data,SMA Negeri,Solo,2/6/2026,74,74,71,25.4
+Rina Setiawan,Informatika,SMA Swasta,Yogyakarta,2/27/2026,65,63,58,8.2
+Bayu Santoso,Sistem Informasi,SMA Negeri,Magelang,1/12/2026,89,78,86,50.7
+Ayu Kusuma,Teknik Komputer,SMA Swasta,Purworejo,2/11/2026,68,69,68,49.5
+Ilham Hidayat,Sains Data,SMA Negeri,Sleman,4/11/2026,91,80,74,6.9
+Tari Utami,Informatika,SMA Swasta,Klaten,1/21/2026,75,75,79,77.3
+Hendra Setiawan,Sistem Informasi,SMA Negeri,Semarang,2/10/2026,82,75,84,52
+Maya Santoso,Teknik Komputer,SMA Swasta,Bantul,1/22/2026,88,84,89,4
+Yoga Kusuma,Sains Data,SMA Negeri,Solo,2/5/2026,75,62,64,47.6
+Laras Hidayat,Informatika,SMA Swasta,Yogyakarta,2/15/2026,96,96,97,14.9
+Galih Utami,Sistem Informasi,SMA Negeri,Magelang,3/10/2026,75,78,77,55.7
+Dina Setiawan,Teknik Komputer,SMA Swasta,Purworejo,3/3/2026,79,89,87,27.6
+Budi Santoso,Sains Data,SMA Negeri,Sleman,3/15/2026,74,88,82,6.7
+Siti Kusuma,Informatika,SMA Swasta,Klaten,1/10/2026,81,76,93,75.8
+Andi Hidayat,Sistem Informasi,SMA Negeri,Semarang,1/17/2026,76,87,78,42.6
+Dewi Utami,Teknik Komputer,SMA Swasta,Bantul,1/5/2026,68,66,72,13.6
+Rizky Setiawan,Sains Data,SMA Negeri,Solo,4/18/2026,85,94,84,55.5
+Putri Santoso,Informatika,SMA Swasta,Yogyakarta,3/31/2026,81,82,75,10.1
+Fajar Kusuma,Sistem Informasi,SMA Negeri,Magelang,2/12/2026,65,72,77,91.4
+Nisa Hidayat,Teknik Komputer,SMA Swasta,Purworejo,1/14/2026,82,94,84,36.4
+Dimas Utami,Sains Data,SMA Negeri,Sleman,1/28/2026,88,86,90,11.4
+Rina Setiawan,Informatika,SMA Swasta,Klaten,2/16/2026,73,76,76,30
+Bayu Santoso,Sistem Informasi,SMA Negeri,Semarang,1/12/2026,91,87,92,59.7
+Ayu Kusuma,Teknik Komputer,SMA Swasta,Bantul,3/20/2026,91,92,87,5.3
+Ilham Hidayat,Sains Data,SMA Negeri,Solo,3/18/2026,99,94,99,42.5
+Tari Utami,Informatika,SMA Swasta,Yogyakarta,4/10/2026,77,84,83,4.1
+Hendra Setiawan,Sistem Informasi,SMA Negeri,Magelang,1/21/2026,93,66,74,32
+Maya Santoso,Teknik Komputer,SMA Swasta,Purworejo,2/1/2026,95,91,78,48
+Yoga Kusuma,Sains Data,SMA Negeri,Sleman,3/30/2026,91,83,89,11
+Laras Hidayat,Informatika,SMA Swasta,Klaten,4/21/2026,79,77,76,54.8
+Galih Utami,Sistem Informasi,SMA Negeri,Semarang,2/13/2026,76,66,69,81.9
+Dina Setiawan,Teknik Komputer,SMA Swasta,Bantul,2/4/2026,78,86,86,7.6

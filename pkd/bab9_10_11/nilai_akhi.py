@@ -1,0 +1,5 @@
+tugas = int(input("Masukan Nilai TUGAS :"))
+uts = int(input("Masukan Nilai UTS :"))
+uas = int(input("Masukan Nilai UAS :"))
+nilai_akhir = (tugas*0.3) + (uts*0.3) + (uas*0.4)
+print(f"Nilai Akhir adalah : {nilai_akhir}")
