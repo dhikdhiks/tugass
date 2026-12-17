@@ -1,0 +1,23 @@
+kode_barang,nama_barang,kategori,harga,stok
+BRG01,Mouse Wireless Logitech,Periferal,"185.000,00",14
+BRG02,Keyboard Mechanical RGB,Periferal,"450.000,00",6
+BRG03,Flashdisk Sandisk 64GB,Penyimpanan,"95.000,00",20
+BRG04,SSD NVMe 512GB,Penyimpanan,"680.000,00",3
+BRG05,Headset Gaming Pro,Audio,"320.000,00",8
+BRG06,Earphone In-Ear Bass,Audio,"75.000,00",0
+BRG07,Webcam HD 1080p,Aksesoris,"290.000,00",4
+BRG08,USB Hub 4 Port,Aksesoris,"110.000,00",15
+BRG09,Monitor IPS 24 Inch,Display,"1.650.000,00",2
+BRG10,Mousepad Gaming XL,Aksesoris,"65.000,00",18
+BRG11,Speaker Bluetooth Mini,Audio,"210.000,00",7
+BRG12,Harddisk Eksternal 1TB,Penyimpanan,"790.000,00",5
+BRG13,Kabel HDMI 2.1 2 Meter,Aksesoris,"85.000,00",25
+BRG14,Microphone Condenser USB,Audio,"375.000,00",5
+BRG15,Cooling Pad Laptop RGB,Aksesoris,"145.000,00",11
+BRG16,Router WiFi Dual Band,Jaringan,"420.000,00",4
+BRG17,USB WiFi Adapter AC1200,Jaringan,"155.000,00",9
+BRG18,MicroSDXC 128GB Class 10,Penyimpanan,"165.000,00",16
+BRG19,Monitor Gaming 27 Inch 144Hz,Display,"2.450.000,00",1
+BRG20,Webcam Autofocus 2K,Aksesoris,"520.000,00",3
+BRG21,Mouse Gaming Wired DPI Tinggi,Periferal,"230.000,00",12
+BRG22,Kabel LAN Cat6 10 Meter,Jaringan,"55.000,00",0
