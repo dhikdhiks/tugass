@@ -1,0 +1,10 @@
+# Core Jupyter Notebook Support
+jupyter
+ipykernel
+
+# Data Structures & Algorithm Helpers 
+numpy
+pandas
+
+# Testing & Debugging 
+pytest
