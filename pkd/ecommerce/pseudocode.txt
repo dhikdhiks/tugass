@@ -1,0 +1,185 @@
+1. Data Awal (DATA_BARANG)
+Seluruh 60 barang (12 bulan × 5 data) disimpan langsung sebagai list berisi dictionary.
+
+DATA_BARANG <- [
+    {
+        no_barang: "AM039",
+        tanggal: "2026-08-21",
+        nama_barang: "Pewangi Pakaian Molto 720ml",
+        jenis_barang: "Rumah Tangga",
+        stok_awal: 14,
+        barang_terjual: 14,
+        harga_beli: 20000,
+        harga_jual: 24000
+    },
+    ... (total 60 dictionary barang)
+]
+
+2. Fungsi tentukan_status_stok(stok_aktual)
+Menentukan status stok otomatis pakai percabangan.
+
+FUNGSI tentukan_status_stok(stok_aktual)
+    JIKA stok_aktual == 0 MAKA
+        KEMBALIKAN "Habis"
+    JIKA LAIN stok_aktual <= 10 MAKA
+        KEMBALIKAN "Menipis"
+    LAINNYA
+        KEMBALIKAN "Tersedia"
+    AKHIR JIKA
+AKHIR FUNGSI
+
+3. Fungsi proses_data(data_mentah)
+Menghitung kolom turunan secara otomatis dari stok_awal, barang_terjual, harga_beli, dan harga_jual.
+
+FUNGSI proses_data(data_mentah)
+    data_siap <- list kosong
+
+    UNTUK SETIAP item DALAM data_mentah LAKUKAN
+        stok_aktual     <- item["stok_awal"] - item["barang_terjual"]
+        status_stok     <- tentukan_status_stok(stok_aktual)
+        omzet           <- item["barang_terjual"] * item["harga_jual"]
+        profit          <- item["barang_terjual"] * (item["harga_jual"] - item["harga_beli"])
+        nilai_sisa_stok <- stok_aktual * item["harga_jual"]
+
+        barang <- dictionary berisi semua atribut item ditambah:
+            stok_aktual, status_stok, omzet, profit, nilai_sisa_stok
+
+        tambahkan barang ke data_siap
+    AKHIR UNTUK
+
+    KEMBALIKAN data_siap
+AKHIR FUNGSI
+
+4. Fungsi hitung_ringkasan(data_barang)
+Menghitung total keseluruhan (KPI) pakai akumulator perulangan FOR.
+
+FUNGSI hitung_ringkasan(data_barang)
+    total_terjual    <- 0
+    total_omzet      <- 0
+    total_profit     <- 0
+    total_nilai_sisa <- 0
+    jml_tersedia     <- 0
+    jml_menipis      <- 0
+    jml_habis        <- 0
+
+    UNTUK SETIAP barang DALAM data_barang LAKUKAN
+        total_terjual    <- total_terjual + barang["barang_terjual"]
+        total_omzet      <- total_omzet + barang["omzet"]
+        total_profit     <- total_profit + barang["profit"]
+        total_nilai_sisa <- total_nilai_sisa + barang["nilai_sisa_stok"]
+
+        JIKA barang["status_stok"] == "Tersedia" MAKA
+            jml_tersedia <- jml_tersedia + 1
+        JIKA LAIN barang["status_stok"] == "Menipis" MAKA
+            jml_menipis <- jml_menipis + 1
+        LAINNYA
+            jml_habis <- jml_habis + 1
+        AKHIR JIKA
+    AKHIR UNTUK
+
+    KEMBALIKAN dictionary ringkasan:
+        total_jenis_barang <- panjang(data_barang),
+        total_terjual, total_omzet, total_profit,
+        total_nilai_sisa, jml_tersedia, jml_menipis, jml_habis
+AKHIR FUNGSI
+
+5. Fungsi cari_barang(data_barang, kata_kunci, kolom_cari) — Sequential Search
+Mencari satu per satu berdasarkan no_barang atau nama_barang, tidak peka huruf besar/kecil .
+
+FUNGSI cari_barang(data_barang, kata_kunci, kolom_cari)
+    kata_bersih <- ubah_ke_huruf_kecil(hapus_spasi_pinggir(kata_kunci))
+
+    JIKA kata_bersih == "" MAKA
+        KEMBALIKAN salinan dari data_barang
+    AKHIR JIKA
+
+    hasil <- list kosong
+
+    UNTUK i <- 0 SAMPAI panjang(data_barang) - 1 LAKUKAN
+        nilai_cek <- ubah_ke_huruf_kecil(data_barang[i][kolom_cari])
+        JIKA kata_bersih ADA DI DALAM nilai_cek MAKA
+            tambahkan data_barang[i] ke hasil
+        AKHIR JIKA
+    AKHIR UNTUK
+
+    KEMBALIKAN hasil
+AKHIR FUNGSI
+
+6. Fungsi urutkan_barang(data_barang, kolom_urut, urutan_naik) — Selection Sort
+Mengurutkan berdasarkan tanggal, harga_jual, atau jenis_barang secara naik/turun.
+
+FUNGSI urutkan_barang(data_barang, kolom_urut, urutan_naik)
+    salinan <- salinan list dari data_barang
+    n       <- panjang(salinan)
+
+    UNTUK i <- 0 SAMPAI n - 2 LAKUKAN
+        indeks_target <- i
+
+        UNTUK j <- i + 1 SAMPAI n - 1 LAKUKAN
+            nilai_j      <- salinan[j][kolom_urut]
+            nilai_target <- salinan[indeks_target][kolom_urut]
+
+            JIKA urutan_naik == BENAR MAKA
+                JIKA nilai_j < nilai_target MAKA
+                    indeks_target <- j
+                AKHIR JIKA
+            LAINNYA
+                JIKA nilai_j > nilai_target MAKA
+                    indeks_target <- j
+                AKHIR JIKA
+            AKHIR JIKA
+        AKHIR UNTUK
+
+        JIKA indeks_target != i MAKA
+            tukar salinan[i] dengan salinan[indeks_target]
+        AKHIR JIKA
+    AKHIR UNTUK
+
+    KEMBALIKAN salinan
+AKHIR FUNGSI
+
+7. Fungsi beri_nomor_tampilan(data_barang)
+Memberi nomor urut tampilan mulai dari 1 agar otomatis reset setiap habis cari/sortir.
+
+FUNGSI beri_nomor_tampilan(data_barang)
+    hasil_tabel <- list kosong
+    nomor       <- 1
+
+    UNTUK SETIAP barang DALAM data_barang LAKUKAN
+        baris_tampil <- dictionary baru dengan key "no" = nomor
+                        diikuti seluruh isi barang
+        tambahkan baris_tampil ke hasil_tabel
+        nomor <- nomor + 1
+    AKHIR UNTUK
+
+    KEMBALIKAN hasil_tabel
+AKHIR FUNGSI
+
+8. Program Utama Steamlit (ALDO_MARKET)
+PROGRAM ALDO_MARKET
+MULAI
+    TAMPILKAN judul aplikasi "Aldo Market"
+
+    data_siap <- PANGGIL proses_data(DATA_BARANG)
+
+    kolom_cari  <- pilihan pengguna ("no_barang" atau "nama_barang")
+    kata_kunci  <- input teks pencarian pengguna
+    mode_sort   <- pilihan pengguna ("Default", "tanggal", "harga_jual", "jenis_barang")
+    urutan_naik <- pilihan arah (BENAR untuk naik, SALAH untuk turun)
+
+    data_hasil <- PANGGIL cari_barang(data_siap, kata_kunci, kolom_cari)
+
+    JIKA mode_sort != "Default" MAKA
+        data_hasil <- PANGGIL urutkan_barang(data_hasil, mode_sort, urutan_naik)
+    AKHIR JIKA
+
+    ringkasan    <- PANGGIL hitung_ringkasan(data_hasil)
+    tabel_tampil <- PANGGIL beri_nomor_tampilan(data_hasil)
+
+    TAMPILKAN kartu ringkasan KPI
+    JIKA panjang(tabel_tampil) == 0 MAKA
+        TAMPILKAN pesan "Barang tidak ditemukan"
+    LAINNYA
+        TAMPILKAN tabel_tampil
+    AKHIR JIKA
+SELESAI
