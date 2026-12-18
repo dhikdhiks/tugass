@@ -1,0 +1,61 @@
+no_barang,tanggal,nama_barang,jenis_barang,stok,harga
+AM039,2026-08-21,Pewangi Pakaian Molto 720ml,Rumah Tangga,0,24000
+AM024,2026-05-22,Kecap Manis Bango 520ml,Sembako,7,23000
+AM055,2026-11-27,Pocky Strawberry 47g,Camilan,12,9500
+AM012,2026-03-08,Teh Botol Sosro 450ml,Minuman,30,6000
+AM017,2026-04-10,Kopi Susu Good Day Botol 250ml,Minuman,6,8000
+AM021,2026-05-03,Air Mineral Le Minerale 600ml,Minuman,38,3800
+AM056,2026-12-02,Kopi Luwak White Koffie 10 Sachet,Minuman,15,17000
+AM059,2026-12-13,Minyak Wijen Oh Guan Hing 110ml,Sembako,2,31000
+AM034,2026-07-20,Kacang Garuda Rosta 100g,Camilan,3,10500
+AM020,2026-04-27,Sabun Cuci Piring Sunlight 650ml,Rumah Tangga,14,15500
+AM010,2026-02-26,Roti Tawar Sari Roti,Makanan Instan,4,15000
+AM037,2026-08-09,Teh Pucuk Harum 350ml,Minuman,42,4200
+AM032,2026-07-08,Pocari Sweat Botol 500ml,Minuman,25,8500
+AM046,2026-10-03,Kopi Nescafe Classic 50g,Minuman,11,27000
+AM031,2026-07-02,Minyak Goreng Tropical 2L,Sembako,9,38500
+AM050,2026-10-27,QTela Singkong Balado 60g,Camilan,26,7500
+AM004,2026-01-22,Sabun Mandi Lifebuoy Cair 400ml,Perawatan,9,24500
+AM022,2026-05-09,Sarden ABC Saus Tomat 155g,Makanan Instan,10,11500
+AM051,2026-11-04,Mie Goreng Indomie Jumbo,Makanan Instan,31,4500
+AM005,2026-01-29,Kopi Kapal Api Mix 10 Sachet,Minuman,0,16000
+AM030,2026-06-27,Wafer Tango Cokelat 110g,Camilan,28,7500
+AM011,2026-03-02,Gula Pasir Gulaku 1kg,Sembako,0,18500
+AM060,2026-12-16,Cokelat KitKat 4F 35g,Camilan,24,11500
+AM023,2026-05-15,Keripik Kusuka Original 60g,Camilan,20,8500
+AM042,2026-09-08,Garam Dapur Refina 500g,Sembako,33,6500
+AM025,2026-05-29,Tisu Wajah Paseo 250 Sheet,Rumah Tangga,17,16500
+AM001,2026-01-04,Minyak Goreng Bimoli 1L,Sembako,18,19500
+AM045,2026-09-26,Baygon Aerosol 600ml,Rumah Tangga,4,42000
+AM026,2026-06-04,Susu Kental Manis Frisian Flag 370g,Minuman,21,13000
+AM053,2026-11-15,Karbol Sereh SOS 750ml,Rumah Tangga,13,19000
+AM019,2026-04-21,Mie Sedaap Kari Spesial,Makanan Instan,32,3600
+AM029,2026-06-21,Deodoran Rexona Men Roll On 45ml,Perawatan,5,22000
+AM040,2026-08-28,SilverQueen Chunky Bar 30g,Camilan,19,13000
+AM027,2026-06-10,Saus Sambal ABC 335ml,Sembako,13,14500
+AM049,2026-10-21,Hand Sanitizer Antis 55ml,Perawatan,0,14500
+AM013,2026-03-14,Pasta Gigi Pepsodent 190g,Perawatan,12,14000
+AM036,2026-08-03,Beras Pandan Wangi 5kg,Sembako,6,82000
+AM043,2026-09-14,Sikat Gigi Formula Soft,Perawatan,14,9000
+AM033,2026-07-14,Pembersih Lantai Wipol 780ml,Rumah Tangga,12,18000
+AM054,2026-11-21,Royco Ayam 230g,Sembako,20,10000
+AM014,2026-03-21,Biskuit Oreo Original 133g,Camilan,27,9500
+AM047,2026-10-09,Spaghetti La Fonte 225g,Makanan Instan,16,12000
+AM058,2026-12-09,Pasta Gigi Sensodyne 100g,Perawatan,9,36000
+AM003,2026-01-16,Indomie Goreng Original,Makanan Instan,45,3500
+AM028,2026-06-16,Mie Instan Pop Mie Ayam,Makanan Instan,0,5500
+AM038,2026-08-15,Sereal Energen Cokelat 10 Sachet,Makanan Instan,15,21000
+AM006,2026-02-03,Beras Ramos 5kg,Sembako,8,74000
+AM035,2026-07-26,Sabun Muka Garnier Men 100ml,Perawatan,8,34000
+AM052,2026-11-10,Susu Ultra Full Cream 1L,Minuman,7,21000
+AM044,2026-09-20,Beng-Beng Share It 10 Pcs,Camilan,8,17500
+AM007,2026-02-09,Susu UHT Ultra Cokelat 250ml,Minuman,24,7000
+AM057,2026-12-05,Kornet Pronas Sapi 198g,Makanan Instan,5,29000
+AM009,2026-02-20,Detergen Rinso Anti Noda 770g,Rumah Tangga,11,21500
+AM015,2026-03-28,Tepung Terigu Segitiga Biru 1kg,Sembako,19,13500
+AM016,2026-04-05,Telur Ayam Negeri 1kg,Sembako,16,28500
+AM018,2026-04-15,Sampo Clear Menthol 160ml,Perawatan,0,26000
+AM048,2026-10-15,Margarin Blue Band 200g,Sembako,22,11000
+AM002,2026-01-11,Air Mineral Aqua 600ml,Minuman,60,4000
+AM008,2026-02-14,Chitato Sapi Panggang 68g,Camilan,15,12500
+AM041,2026-09-02,Susu Bear Brand 189ml,Minuman,29,10500
