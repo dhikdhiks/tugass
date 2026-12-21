@@ -10,13 +10,13 @@ for i in range (n):
 
 print("Hasil pengurutan angka:", angka)
 
-siswa = ["Andi", "Zama", "Budi", "Joko", "Cipenk", "Tatang", "Bowok", "Owi", "Wowok", "Wowi"]
+siswa = ["Andi", "Zama", "Budi", "Joko", "Cipenk", "Tatang", "Bowok", "Owi", "Wowok", "Wowi", "rio"] 
 n = len(siswa)
 
 for i in range (n):
     min_index = i
     for j in range(i+1, n):
-        if siswa[j] < siswa[min_index]:
+        if siswa[j].lower() < siswa[min_index].lower():
             min_index = j
     siswa[i], siswa[min_index] = siswa[min_index], siswa[i]
 
