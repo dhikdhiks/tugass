@@ -62,7 +62,32 @@ DATA_BARANG = [
     {"no_barang": "AM041", "tanggal": "2026-09-02", "nama_barang": "Susu Bear Brand 189ml", "jenis_barang": "Minuman", "stok_awal": 46, "barang_terjual": 17, "harga_beli": 8700, "harga_jual": 10500},
 ]
 
+DAFTAR_BULAN = {
+    "Semua": "Semua Bulan",
+    "01": "Januari",
+    "02": "Februari",
+    "03": "Maret",
+    "04": "April",
+    "05": "Mei",
+    "06": "Juni",
+    "07": "Juli",
+    "08": "Agustus",
+    "09": "September",
+    "10": "Oktober",
+    "11": "November",
+    "12": "Desember",
+}
+
+OPSI_STATUS = ["Semua", "Stock Aman", "Stock Menipis", "Habis"]
+
+
+def format_rupiah(angka):
+    """Mengubah angka bulat menjadi format teks Rupiah."""
+    return f"Rp {angka:,.0f}".replace(",", ".")
+
+
 def tentukan_status_stok(stok_aktual):
+    """Menentukan status stok otomatis berdasarkan sisa stok."""
     if stok_aktual == 0:
         return "Habis"
     elif stok_aktual <= 10:
@@ -72,6 +97,7 @@ def tentukan_status_stok(stok_aktual):
 
 
 def proses_data(data_mentah):
+    """Menghitung kolom turunan secara otomatis untuk setiap barang."""
     data_siap = []
 
     for item in data_mentah:
@@ -81,7 +107,7 @@ def proses_data(data_mentah):
         nilai_sisa_stok = stok_aktual * item["harga_jual"]
         status_stok = tentukan_status_stok(stok_aktual)
 
-        item_diproses = {
+        data_siap.append({
             "no_barang": item["no_barang"],
             "tanggal": item["tanggal"],
             "nama_barang": item["nama_barang"],
@@ -95,13 +121,13 @@ def proses_data(data_mentah):
             "profit": profit,
             "nilai_sisa_stok": nilai_sisa_stok,
             "status_stok": status_stok,
-        }
-        data_siap.append(item_diproses)
+        })
     return data_siap
 
 
 def ambil_daftar_kategori(data_barang):
-    kategori = []
+    """Mengambil daftar kategori unik dengan tambahan 'Semua' di awal."""
+    kategori = ["Semua"]
     for barang in data_barang:
         if barang["jenis_barang"] not in kategori:
             kategori.append(barang["jenis_barang"])
@@ -109,6 +135,7 @@ def ambil_daftar_kategori(data_barang):
 
 
 def filter_barang(data_barang, kategori, bulan, status):
+    """Menyaring barang berdasarkan kategori, bulan (01-12), dan status stok."""
     hasil = []
     for barang in data_barang:
         if kategori != "Semua" and barang["jenis_barang"] != kategori:
@@ -122,6 +149,7 @@ def filter_barang(data_barang, kategori, bulan, status):
 
 
 def cari_barang(data_barang, kata_kunci):
+    """Sequential Search langsung di no_barang atau nama_barang."""
     kata_bersih = kata_kunci.strip().lower()
 
     if kata_bersih == "":
@@ -137,6 +165,7 @@ def cari_barang(data_barang, kata_kunci):
 
 
 def urutkan_barang(data_barang, kolom_urut, urutan_naik=True):
+    """Mengurutkan barang dengan Selection Sort."""
     salinan = list(data_barang)
     n = len(salinan)
 
@@ -147,26 +176,20 @@ def urutkan_barang(data_barang, kolom_urut, urutan_naik=True):
             nilai_j = salinan[j][kolom_urut]
             nilai_target = salinan[index_target][kolom_urut]
 
-            if urutan_naik:
-                if nilai_j < nilai_target:
-                    index_target = j
-            else:
-                if nilai_j > nilai_target:
-                    index_target = j
+            if (urutan_naik and nilai_j < nilai_target) or (not urutan_naik and nilai_j > nilai_target):
+                index_target = j
 
         if index_target != i:
             salinan[i], salinan[index_target] = salinan[index_target], salinan[i]
     return salinan
 
 
-def hitung_ringkasan(data_barang):
+def hitung_total_keuangan(data_barang):
+    """Menghitung total unit terjual, omzet, profit, dan nilai sisa stok."""
     total_terjual = 0
     total_omzet = 0
     total_profit = 0
     total_nilai_sisa = 0
-    jml_tersedia = 0
-    jml_menipis = 0
-    jml_habis = 0
 
     for barang in data_barang:
         total_terjual += barang["barang_terjual"]
@@ -174,26 +197,45 @@ def hitung_ringkasan(data_barang):
         total_profit += barang["profit"]
         total_nilai_sisa += barang["nilai_sisa_stok"]
 
+    return total_terjual, total_omzet, total_profit, total_nilai_sisa
+
+
+def hitung_jumlah_status(data_barang):
+    """Menghitung jumlah barang untuk setiap kategori status stok."""
+    jml_aman = 0
+    jml_menipis = 0
+    jml_habis = 0
+
+    for barang in data_barang:
         if barang["status_stok"] == "Stock Aman":
-            jml_tersedia += 1
+            jml_aman += 1
         elif barang["status_stok"] == "Stock Menipis":
             jml_menipis += 1
         else:
             jml_habis += 1
 
+    return jml_aman, jml_menipis, jml_habis
+
+
+def hitung_ringkasan(data_barang):
+    """Menggabungkan seluruh perhitungan ringkasan KPI."""
+    total_terjual, total_omzet, total_profit, total_nilai_sisa = hitung_total_keuangan(data_barang)
+    jml_aman, jml_menipis, jml_habis = hitung_jumlah_status(data_barang)
+
     return {
         "total_jenis_barang": len(data_barang),
         "total_terjual": total_terjual,
-        "total_omzet": total_omzet,
-        "total_profit": total_profit,
-        "total_nilai_sisa": total_nilai_sisa,
-        "jml_tersedia": jml_tersedia,
+        "total_omzet": format_rupiah(total_omzet),
+        "total_profit": format_rupiah(total_profit),
+        "total_nilai_sisa": format_rupiah(total_nilai_sisa),
+        "jml_tersedia": jml_aman,
         "jml_menipis": jml_menipis,
         "jml_habis": jml_habis,
     }
 
 
 def beri_nomor_antrian(data_barang):
+    """Menambahkan kolom 'No' mulai dari 1 agar selalu reset setelah filter/cari/sort."""
     hasil_tabel = []
     nomor = 1
 
@@ -204,3 +246,17 @@ def beri_nomor_antrian(data_barang):
         nomor += 1
 
     return hasil_tabel
+
+
+def proses_tampilan(data_mentah, kata_kunci, mode_sort, urutan_naik, kategori, bulan, status):
+    """Fungsi utama: menjalankan seluruh alur logika dan mengembalikan hasil siap tampil."""
+    data_siap = proses_data(data_mentah)
+    data_hasil = filter_barang(data_siap, kategori, bulan, status)
+    data_hasil = cari_barang(data_hasil, kata_kunci)
+
+    if mode_sort != "Default":
+        data_hasil = urutkan_barang(data_hasil, mode_sort, urutan_naik)
+
+    ringkasan = hitung_ringkasan(data_hasil)
+    tabel_tampil = beri_nomor_antrian(data_hasil)
+    return tabel_tampil, ringkasan
