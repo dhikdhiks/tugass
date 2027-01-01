@@ -1,9 +1,9 @@
 import streamlit as st
 from logic_toko import (
     DATA_BARANG,
+    OPSI_KATEGORI,
     DAFTAR_BULAN,
     OPSI_STATUS,
-    ambil_daftar_kategori,
     proses_tampilan,
 )
 
@@ -48,7 +48,7 @@ elif mode_sort == "jenis_barang":
 f1, f2, f3 = st.columns(3)
 
 with f1:
-    filter_kategori = st.selectbox("Filter Kategori", options=ambil_daftar_kategori(DATA_BARANG))
+    filter_kategori = st.selectbox("Filter Kategori", options=OPSI_KATEGORI)
 with f2:
     filter_bulan = st.selectbox(
         "Filter Bulan",

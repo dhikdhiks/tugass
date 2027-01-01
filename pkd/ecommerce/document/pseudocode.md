@@ -1,29 +1,13 @@
 DATA_BARANG <- [
-    {
-        no_barang: "AM039",
-        tanggal: "2026-08-21",
-        nama_barang: "Pewangi Pakaian Molto 720ml",
-        jenis_barang: "Rumah Tangga",
-        stok_awal: 14,
-        barang_terjual: 14,
-        harga_beli: 20000,
-        harga_jual: 24000
-    },
+    {no_barang: "AM039", tanggal: "2026-08-21", nama_barang: "Pewangi Pakaian Molto 720ml",
+     jenis_barang: "Rumah Tangga", stok_awal: 14, barang_terjual: 14,
+     harga_beli: 20000, harga_jual: 24000},
     ... (total 60 dictionary barang)
 ]
 
-DAFTAR_BULAN <- {
-    "Semua": "Semua Bulan", "01": "Januari", "02": "Februari", "03": "Maret",
-    "04": "April", "05": "Mei", "06": "Juni", "07": "Juli",
-    "08": "Agustus", "09": "September", "10": "Oktober",
-    "11": "November", "12": "Desember"
-}
-
-OPSI_STATUS <- ["Semua", "Stock Aman", "Stock Menipis", "Habis"]
-
-FUNCTION format_rupiah(angka)
-    RETURN "Rp " + format_ribuan_titik(angka)
-ENDFUNCTION
+OPSI_KATEGORI <- ["Semua", "Rumah Tangga", "Sembako", "Camilan", "Minuman", "Makanan Instan", "Perawatan"]
+DAFTAR_BULAN  <- {"Semua": "Semua Bulan", "01": "Januari", ..., "12": "Desember"}
+OPSI_STATUS   <- ["Semua", "Stock Aman", "Stock Menipis", "Habis"]
 
 FUNCTION tentukan_status_stok(stok_aktual)
     IF (stok_aktual == 0) THEN
@@ -46,7 +30,7 @@ FUNCTION proses_data(data_mentah)
         nilai_sisa_stok <- stok_aktual * item["harga_jual"]
         status_stok     <- tentukan_status_stok(stok_aktual)
 
-        item_diproses <- {
+        barang <- {
             no_barang: item["no_barang"], tanggal: item["tanggal"],
             nama_barang: item["nama_barang"], jenis_barang: item["jenis_barang"],
             stok_awal: item["stok_awal"], barang_terjual: item["barang_terjual"],
@@ -55,22 +39,10 @@ FUNCTION proses_data(data_mentah)
             profit: profit, nilai_sisa_stok: nilai_sisa_stok,
             status_stok: status_stok
         }
-        append item_diproses to data_siap
+        append barang to data_siap
         i <- i + 1
     ENDWHILE
     RETURN data_siap
-ENDFUNCTION
-
-FUNCTION ambil_daftar_kategori(data_barang)
-    kategori <- ["Semua"]
-    i <- 0
-    WHILE (i < length(data_barang)) DO
-        IF (data_barang[i]["jenis_barang"] NOT IN kategori) THEN
-            append data_barang[i]["jenis_barang"] to kategori
-        ENDIF
-        i <- i + 1
-    ENDWHILE
-    RETURN kategori
 ENDFUNCTION
 
 FUNCTION filter_barang(data_barang, kategori, bulan, status)
@@ -119,14 +91,8 @@ FUNCTION urutkan_barang(data_barang, kolom_urut, urutan_naik)
         WHILE (j < n) DO
             nilai_j      <- salinan[j][kolom_urut]
             nilai_target <- salinan[index_target][kolom_urut]
-            IF (urutan_naik == TRUE) THEN
-                IF (nilai_j < nilai_target) THEN
-                    index_target <- j
-                ENDIF
-            ELSE
-                IF (nilai_j > nilai_target) THEN
-                    index_target <- j
-                ENDIF
+            IF ((urutan_naik == TRUE AND nilai_j < nilai_target) OR (urutan_naik == FALSE AND nilai_j > nilai_target)) THEN
+                index_target <- j
             ENDIF
             j <- j + 1
         ENDWHILE
@@ -141,11 +107,14 @@ FUNCTION urutkan_barang(data_barang, kolom_urut, urutan_naik)
     RETURN salinan
 ENDFUNCTION
 
-FUNCTION hitung_total_keuangan(data_barang)
+FUNCTION hitung_ringkasan(data_barang)
     total_terjual    <- 0
     total_omzet      <- 0
     total_profit     <- 0
     total_nilai_sisa <- 0
+    jml_aman         <- 0
+    jml_menipis      <- 0
+    jml_habis        <- 0
 
     i <- 0
     WHILE (i < length(data_barang)) DO
@@ -154,33 +123,16 @@ FUNCTION hitung_total_keuangan(data_barang)
         total_omzet      <- total_omzet + barang["omzet"]
         total_profit     <- total_profit + barang["profit"]
         total_nilai_sisa <- total_nilai_sisa + barang["nilai_sisa_stok"]
-        i <- i + 1
-    ENDWHILE
-    RETURN total_terjual, total_omzet, total_profit, total_nilai_sisa
-ENDFUNCTION
 
-FUNCTION hitung_jumlah_status(data_barang)
-    jml_aman    <- 0
-    jml_menipis <- 0
-    jml_habis   <- 0
-
-    i <- 0
-    WHILE (i < length(data_barang)) DO
-        IF (data_barang[i]["status_stok"] == "Stock Aman") THEN
+        IF (barang["status_stok"] == "Stock Aman") THEN
             jml_aman <- jml_aman + 1
-        ELSEIF (data_barang[i]["status_stok"] == "Stock Menipis") THEN
+        ELSEIF (barang["status_stok"] == "Stock Menipis") THEN
             jml_menipis <- jml_menipis + 1
         ELSE
             jml_habis <- jml_habis + 1
         ENDIF
         i <- i + 1
     ENDWHILE
-    RETURN jml_aman, jml_menipis, jml_habis
-ENDFUNCTION
-
-FUNCTION hitung_ringkasan(data_barang)
-    total_terjual, total_omzet, total_profit, total_nilai_sisa <- hitung_total_keuangan(data_barang)
-    jml_aman, jml_menipis, jml_habis <- hitung_jumlah_status(data_barang)
 
     RETURN {
         total_jenis_barang: length(data_barang),
@@ -194,19 +146,6 @@ FUNCTION hitung_ringkasan(data_barang)
     }
 ENDFUNCTION
 
-FUNCTION beri_nomor_antrian(data_barang)
-    hasil_tabel <- []
-    nomor <- 1
-    i <- 0
-    WHILE (i < length(data_barang)) DO
-        baris_tampil <- {No: nomor} + data_barang[i]
-        append baris_tampil to hasil_tabel
-        nomor <- nomor + 1
-        i <- i + 1
-    ENDWHILE
-    RETURN hasil_tabel
-ENDFUNCTION
-
 FUNCTION proses_tampilan(data_mentah, kata_kunci, mode_sort, urutan_naik, kategori, bulan, status)
     data_siap  <- proses_data(data_mentah)
     data_hasil <- filter_barang(data_siap, kategori, bulan, status)
@@ -216,26 +155,34 @@ FUNCTION proses_tampilan(data_mentah, kata_kunci, mode_sort, urutan_naik, katego
         data_hasil <- urutkan_barang(data_hasil, mode_sort, urutan_naik)
     ENDIF
 
-    ringkasan    <- hitung_ringkasan(data_hasil)
-    tabel_tampil <- beri_nomor_antrian(data_hasil)
+    ringkasan <- hitung_ringkasan(data_hasil)
+
+    tabel_tampil <- []
+    nomor <- 1
+    i <- 0
+    WHILE (i < length(data_hasil)) DO
+        baris_tampil <- {No: nomor} + data_hasil[i]
+        append baris_tampil to tabel_tampil
+        nomor <- nomor + 1
+        i <- i + 1
+    ENDWHILE
+
     RETURN tabel_tampil, ringkasan
 ENDFUNCTION
 
 START
 WRITE("Aldo Market — Manajemen Stok & Penjualan")
 
-daftar_kategori <- ambil_daftar_kategori(DATA_BARANG)
-
 INPUT(kata_kunci)
 INPUT(mode_sort)
 INPUT(urutan_naik)
-INPUT(filter_kategori)
-INPUT(filter_bulan)
-INPUT(filter_status)
+INPUT(kategori)
+INPUT(bulan)
+INPUT(status)
 
 tabel_tampil, ringkasan <- proses_tampilan(
     DATA_BARANG, kata_kunci, mode_sort, urutan_naik,
-    filter_kategori, filter_bulan, filter_status
+    kategori, bulan, status
 )
 
 WRITE(ringkasan)
